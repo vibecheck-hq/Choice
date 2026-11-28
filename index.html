@@ -9,451 +9,249 @@
   <meta property="og:title" content="Choice — Fewer decisions." />
   <meta property="og:description" content="Read a tricky text, pick tonight's watch on Netflix, Prime & BBC iPlayer, cue the right music, or test your instincts in seconds." />
   <meta property="og:type" content="website" />
-  <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230E0F11'/%3E%3Ccircle cx='20' cy='32' r='4.5' fill='%23ECEBE7'/%3E%3Ctext x='31' y='41' fill='%23ECEBE7' font-family='Georgia,serif' font-size='30' font-style='italic'%3EC%3C/text%3E%3C/svg%3E" />
   <style>
     :root {
-      --bg: #0E0F11;
-      --surface: #15171A;
-      --surface-hover: #1B1E22;
-      --surface-pill: #181A1E;
-      --border: rgba(255, 255, 255, 0.085);
-      --border-hover: rgba(255, 255, 255, 0.18);
-      --text: #F2F1ED;
-      --text-secondary: #9C9FA6;
-      --text-muted: #70747D;
-      --tag-bg: rgba(255, 255, 255, 0.045);
-      --btn-bg: #F2F1ED;
-      --btn-text: #0E0F11;
-      --btn-hover: #FFFFFF;
-
-      --vibe-fg: #58A883;
-      --vibe-bg: rgba(88, 168, 131, 0.14);
-      --watch-fg: #C85A53;
-      --watch-bg: rgba(200, 90, 83, 0.14);
-      --feel-fg: #5C95B0;
-      --feel-bg: rgba(92, 149, 176, 0.14);
-      --tipo-fg: #9D7AB5;
-      --tipo-bg: rgba(157, 122, 181, 0.14);
+      --bg:#0E0F11; --surface:#15171A; --surface-h:#1B1E22; --pill:#181A1E;
+      --bd:rgba(255,255,255,.085); --bd-h:rgba(255,255,255,.18);
+      --tx:#F2F1ED; --tx2:#9C9FA6; --tx3:#70747D; --tag:rgba(255,255,255,.045);
+      --btn:#F2F1ED; --btn-tx:#0E0F11; --btn-h:#FFFFFF;
+      --vibe-fg:#58A883; --vibe-bg:rgba(88,168,131,.14);
+      --watch-fg:#C85A53; --watch-bg:rgba(200,90,83,.14);
+      --feel-fg:#5C95B0; --feel-bg:rgba(92,149,176,.14);
+      --tipo-fg:#9D7AB5; --tipo-bg:rgba(157,122,181,.14);
     }
-
     [data-theme="light"] {
-      --bg: #F6F5F1;
-      --surface: #FFFFFF;
-      --surface-hover: #FCFBF8;
-      --surface-pill: #EFEDE7;
-      --border: rgba(17, 18, 20, 0.09);
-      --border-hover: rgba(17, 18, 20, 0.22);
-      --text: #141517;
-      --text-secondary: #52555E;
-      --text-muted: #757982;
-      --tag-bg: rgba(17, 18, 20, 0.045);
-      --btn-bg: #141517;
-      --btn-text: #F6F5F1;
-      --btn-hover: #27292E;
-
-      --vibe-fg: #2B7A57;
-      --vibe-bg: rgba(43, 122, 87, 0.12);
-      --watch-fg: #B33B34;
-      --watch-bg: rgba(179, 59, 52, 0.12);
-      --feel-fg: #2E6F8C;
-      --feel-bg: rgba(46, 111, 140, 0.12);
-      --tipo-fg: #7B5296;
-      --tipo-bg: rgba(123, 82, 150, 0.12);
+      --bg:#F6F5F1; --surface:#FFFFFF; --surface-h:#FCFBF8; --pill:#EFEDE7;
+      --bd:rgba(17,18,20,.09); --bd-h:rgba(17,18,20,.22);
+      --tx:#141517; --tx2:#52555E; --tx3:#757982; --tag:rgba(17,18,20,.045);
+      --btn:#141517; --btn-tx:#F6F5F1; --btn-h:#27292E;
+      --vibe-fg:#2B7A57; --vibe-bg:rgba(43,122,87,.12);
+      --watch-fg:#B33B34; --watch-bg:rgba(179,59,52,.12);
+      --feel-fg:#2E6F8C; --feel-bg:rgba(46,111,140,.12);
+      --tipo-fg:#7B5296; --tipo-bg:rgba(123,82,150,.12);
     }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:"Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--tx);min-height:100vh;line-height:1.55;-webkit-font-smoothing:antialiased;transition:background .2s,color .2s}
+    .wrap{max-width:980px;margin:0 auto;padding:20px 20px 64px}
+    header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 0 22px;border-bottom:1px solid var(--bd)}
+    .brand{display:inline-flex;align-items:center;gap:9px;text-decoration:none;color:var(--tx);font-family:"Instrument Serif",Georgia,serif;font-size:1.5rem;line-height:1}
+    .brand-dot{width:6px;height:6px;border-radius:50%;background:var(--tx);margin-top:1px}
+    .hdr-pills{display:flex;align-items:center;gap:7px}
+    .hdr-pill{appearance:none;border:1px solid var(--bd);background:var(--pill);color:var(--tx2);padding:6px 12px;border-radius:999px;font:inherit;font-size:.69rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase;line-height:1}
+    button.hdr-pill{cursor:pointer;transition:border-color .16s,color .16s,background .16s}
+    button.hdr-pill:hover{border-color:var(--bd-h);color:var(--tx)}
+    .hero{padding:40px 0 32px;max-width:640px}
+    .kicker,.jump-label{font-size:.69rem;font-weight:600;letter-spacing:.11em;text-transform:uppercase;color:var(--tx3)}
+    .kicker{margin-bottom:14px}
+    h1{font-size:clamp(2.25rem,6vw,3.65rem);font-weight:700;letter-spacing:-.035em;line-height:1.07;margin-bottom:16px}
+    h1 em{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;font-size:1.12em;letter-spacing:-.01em}
+    .hero p{color:var(--tx2);font-size:clamp(.95rem,2vw,1.04rem);line-height:1.6;max-width:560px}
+    .jump{margin-bottom:24px}
+    .jump-label{margin-bottom:11px}
+    .jump-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+    @media(max-width:820px){.jump-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:480px){.jump-row{grid-template-columns:1fr}}
+    .jump-pill{display:flex;align-items:center;justify-content:space-between;gap:8px;text-decoration:none;background:var(--surface);border:1px solid var(--bd);border-radius:13px;padding:10px 13px;color:var(--tx);transition:border-color .16s,background .16s,transform .15s}
+    .jump-pill:hover{background:var(--surface-h);border-color:var(--bd-h);transform:translateY(-1px)}
+    .jump-left{display:flex;align-items:center;gap:9px;min-width:0}
+    .jump-badge{width:22px;height:22px;border-radius:50%;background:var(--ic-bg);display:grid;place-items:center;flex-shrink:0}
+    .jump-badge::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--ic-fg)}
+    .jump-text{font-size:.81rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .jump-arrow{color:var(--tx3);font-size:.82rem;flex-shrink:0;transition:transform .15s,color .15s}
+    .jump-pill:hover .jump-arrow{transform:translateX(2px);color:var(--tx)}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+    @media(max-width:700px){.grid{grid-template-columns:1fr}}
+    .card{background:var(--surface);border:1px solid var(--bd);border-radius:20px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;gap:20px;transition:border-color .18s,background .18s,transform .18s}
+    .card:hover{border-color:var(--bd-h);background:var(--surface-h);transform:translateY(-2px)}
+    .card-head{display:flex;align-items:center;gap:13px;margin-bottom:14px}
+    .app-mark{width:40px;height:40px;border-radius:11px;background:var(--ic-bg);color:var(--ic-fg);border:1px solid var(--bd);display:grid;place-items:center;font-weight:700;font-size:.98rem;flex-shrink:0}
+    .app-name{font-size:1.2rem;font-weight:700;letter-spacing:-.02em;line-height:1.15}
+    .app-role{font-size:.82rem;color:var(--tx3);margin-top:2px}
+    .card-desc{font-size:.91rem;color:var(--tx2);line-height:1.58;margin-bottom:16px}
+    .tags{display:flex;flex-wrap:wrap;gap:7px}
+    .tag{font-size:.74rem;font-weight:500;color:var(--tx2);background:var(--tag);border:1px solid var(--bd);padding:4px 10px;border-radius:8px}
+    .card-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:16px;border-top:1px solid var(--bd)}
+    .detail{font-size:.82rem;color:var(--tx3)}
+    .detail strong{color:var(--tx);font-weight:600}
+    .cta{display:inline-flex;align-items:center;gap:6px;text-decoration:none;background:var(--btn);color:var(--btn-tx);padding:9px 16px;border-radius:10px;font-size:.83rem;font-weight:700;transition:background .15s,transform .14s}
+    .cta:hover{background:var(--btn-h)}
+    .cta:active{transform:scale(.97)}
+    .bottom-strip{margin-top:22px;padding:18px 22px;background:var(--surface);border:1px solid var(--bd);border-radius:16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
+    .bottom-strip h2{font-size:.9rem;font-weight:600;margin-bottom:3px}
+    .bottom-strip p{font-size:.82rem;color:var(--tx2);max-width:600px}
+    .copy-btn{appearance:none;border:1px solid var(--bd);background:var(--pill);color:var(--tx);padding:8px 14px;border-radius:10px;font:inherit;font-size:.8rem;font-weight:600;cursor:pointer;transition:border-color .16s,background .16s}
+    .copy-btn:hover{border-color:var(--bd-h);background:var(--surface-h)}
+    footer{margin-top:28px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;font-size:.78rem;color:var(--tx3)}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="#top"><span class="brand-dot" aria-hidden="true"></span><span>Choice</span></a>
+      <div class="hdr-pills">
+        <span class="hdr-pill">UK Suite</span>
+        <button class="hdr-pill" id="shareBtn" type="button">Share</button>
+        <button class="hdr-pill" id="themeBtn" type="button">Light</button>
+      </div>
+    </header>
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    <section class="hero" id="top">
+      <div class="kicker">Zero subscriptions &middot; Instant web apps</div>
+      <h1>Fewer decisions.<br />Make the right <em>Choice</em>.</h1>
+      <p>Four focused tools for the moments your head is full—read a tricky text, pick tonight's watch, cue the right music, or test your instincts in seconds.</p>
+    </section>
 
-    body {
-      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-      line-height: 1.55;
-      -webkit-font-smoothing: antialiased;
-      transition: background-color 0.2s ease, color 0.2s ease;
-    }
+    <section class="jump" aria-label="Jump straight in">
+      <div class="jump-label">Jump straight in</div>
+      <div class="jump-row">
+        <a class="jump-pill" href="https://vibecheck-hq.vercel.app" target="_blank" rel="noopener" style="--ic-fg:var(--vibe-fg);--ic-bg:var(--vibe-bg)">
+          <span class="jump-left"><span class="jump-badge"></span><span class="jump-text">Overthinking a text</span></span>
+          <span class="jump-arrow">&rarr;</span>
+        </a>
+        <a class="jump-pill" href="https://vibecheck-hq.github.io/R-D/" target="_blank" rel="noopener" style="--ic-fg:var(--watch-fg);--ic-bg:var(--watch-bg)">
+          <span class="jump-left"><span class="jump-badge"></span><span class="jump-text">Scrolling for a watch</span></span>
+          <span class="jump-arrow">&rarr;</span>
+        </a>
+        <a class="jump-pill" href="https://vibecheck-hq.github.io/FeelCue/" target="_blank" rel="noopener" style="--ic-fg:var(--feel-fg);--ic-bg:var(--feel-bg)">
+          <span class="jump-left"><span class="jump-badge"></span><span class="jump-text">Need the right track</span></span>
+          <span class="jump-arrow">&rarr;</span>
+        </a>
+        <a class="jump-pill" href="https://vibecheck-hq.github.io/Tipo/" target="_blank" rel="noopener" style="--ic-fg:var(--tipo-fg);--ic-bg:var(--tipo-bg)">
+          <span class="jump-left"><span class="jump-badge"></span><span class="jump-text">2-minute brain check</span></span>
+          <span class="jump-arrow">&rarr;</span>
+        </a>
+      </div>
+    </section>
 
-    .wrap {
-      max-width: 980px;
-      margin: 0 auto;
-      padding: 20px 20px 64px;
-    }
+    <main class="grid">
+      <article class="card" style="--ic-fg:var(--vibe-fg);--ic-bg:var(--vibe-bg)">
+        <div>
+          <div class="card-head">
+            <div class="app-mark">V</div>
+            <div><h2 class="app-name">VibeCheck</h2><div class="app-role">Message subtext decoder</div></div>
+          </div>
+          <p class="card-desc">Paste an ambiguous message for a calm, blunt breakdown of tone, hidden intent, and what to do next—without spiralling.</p>
+          <div class="tags"><span class="tag">Subtext readout</span><span class="tag">Red &amp; green flags</span><span class="tag">No sign-up</span></div>
+        </div>
+        <div class="card-foot">
+          <div class="detail"><strong>99p</strong> &middot; 50 decodes</div>
+          <a class="cta" href="https://vibecheck-hq.vercel.app" target="_blank" rel="noopener">Launch &rarr;</a>
+        </div>
+      </article>
 
-    /* Top Bar */
-    header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 6px 0 22px;
-      border-bottom: 1px solid var(--border);
-    }
+      <article class="card" style="--ic-fg:var(--watch-fg);--ic-bg:var(--watch-bg)">
+        <div>
+          <div class="card-head">
+            <div class="app-mark">W</div>
+            <div><h2 class="app-name">WatchCue</h2><div class="app-role">UK streaming picker</div></div>
+          </div>
+          <p class="card-desc">End the 40-minute scroll. Toggle your services, set your brain load, and get 3 sharp picks: Safe Bet, Wildcard, and Comfort Watch.</p>
+          <div class="tags"><span class="tag">Netflix</span><span class="tag">Prime Video</span><span class="tag">BBC iPlayer</span></div>
+        </div>
+        <div class="card-foot">
+          <div class="detail"><strong>Free</strong> &middot; 3 picks only</div>
+          <a class="cta" href="https://vibecheck-hq.github.io/R-D/" target="_blank" rel="noopener">Launch &rarr;</a>
+        </div>
+      </article>
 
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      text-decoration: none;
-      color: var(--text);
-      font-family: "Instrument Serif", Georgia, serif;
-      font-size: 1.45rem;
-      letter-spacing: 0.01em;
-      line-height: 1;
-    }
+      <article class="card" style="--ic-fg:var(--feel-fg);--ic-bg:var(--feel-bg)">
+        <div>
+          <div class="card-head">
+            <div class="app-mark">F</div>
+            <div><h2 class="app-name">FeelCue</h2><div class="app-role">Mood-to-music finder</div></div>
+          </div>
+          <p class="card-desc">Type, write, draw, or tap how today feels. FeelCue reads the cadence and cues up Spotify tracks that match your exact headspace.</p>
+          <div class="tags"><span class="tag">Spotify</span><span class="tag">Type &middot; Write &middot; Draw</span><span class="tag">On-device</span></div>
+        </div>
+        <div class="card-foot">
+          <div class="detail"><strong>Free</strong> &middot; Web app</div>
+          <a class="cta" href="https://vibecheck-hq.github.io/FeelCue/" target="_blank" rel="noopener">Launch &rarr;</a>
+        </div>
+      </article>
 
-    .brand-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--text);
-      margin-top: 1px;
-    }
+      <article class="card" style="--ic-fg:var(--tipo-fg);--ic-bg:var(--tipo-bg)">
+        <div>
+          <div class="card-head">
+            <div class="app-mark">T</div>
+            <div><h2 class="app-name">Tipo</h2><div class="app-role">Instinct &amp; timing games</div></div>
+          </div>
+          <p class="card-desc">Short timing, word, and spatial micro-games that map how you react and judge under pressure—benchmarked against global averages.</p>
+          <div class="tags"><span class="tag">4-Second Time Mirage</span><span class="tag">Word Magnet</span><span class="tag">Hidden Bias</span></div>
+        </div>
+        <div class="card-foot">
+          <div class="detail"><strong>Free</strong> &middot; Web app</div>
+          <a class="cta" href="https://vibecheck-hq.github.io/Tipo/" target="_blank" rel="noopener">Launch &rarr;</a>
+        </div>
+      </article>
+    </main>
 
-    .hdr-pills {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-    }
+    <section class="bottom-strip">
+      <div>
+        <h2>Keep Choice on your Home Screen</h2>
+        <p>Open your browser menu (&vellip; or Share) and choose <strong>Add to Home screen</strong>—instant full-screen access with no App Store downloads.</p>
+      </div>
+      <button class="copy-btn" id="copyUrlBtn" type="button">Copy link</button>
+    </section>
 
-    .hdr-pill {
-      appearance: none;
-      border: 1px solid var(--border);
-      background: var(--surface-pill);
-      color: var(--text-secondary);
-      padding: 6px 12px;
-      border-radius: 999px;
-      font: inherit;
-      font-size: 0.69rem;
-      font-weight: 600;
-      letter-spacing: 0.07em;
-      text-transform: uppercase;
-      line-height: 1;
-    }
+    <footer>
+      <span>Choice &middot; Built in the UK</span>
+      <span>Private by default &middot; Runs in your browser</span>
+    </footer>
+  </div>
 
-    button.hdr-pill {
-      cursor: pointer;
-      transition: border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease;
-    }
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const themeBtn = document.getElementById('themeBtn');
+      const metaTheme = document.querySelector('meta[name="theme-color"]');
+      const saved = localStorage.getItem('choice-theme') || 'dark';
 
-    button.hdr-pill:hover {
-      border-color: var(--border-hover);
-      color: var(--text);
-    }
+      function applyTheme(mode) {
+        if (mode === 'light') {
+          root.setAttribute('data-theme', 'light');
+          themeBtn.textContent = 'Dark';
+          if (metaTheme) metaTheme.content = '#F6F5F1';
+        } else {
+          root.removeAttribute('data-theme');
+          themeBtn.textContent = 'Light';
+          if (metaTheme) metaTheme.content = '#0E0F11';
+        }
+        localStorage.setItem('choice-theme', mode);
+      }
+      applyTheme(saved);
+      themeBtn.addEventListener('click', () => {
+        applyTheme(root.getAttribute('data-theme') === 'light' ? 'dark' : 'light');
+      });
 
-    button.hdr-pill.active {
-      color: var(--text);
-      background: var(--surface-hover);
-      border-color: var(--border-hover);
-    }
+      const shareUrl = window.location.href;
+      async function copyLink(btn) {
+        try {
+          await navigator.clipboard.writeText(shareUrl);
+          const prev = btn.textContent;
+          btn.textContent = 'Copied';
+          setTimeout(() => { btn.textContent = prev; }, 1600);
+        } catch (_) {}
+      }
 
-    /* Hero */
-    .hero {
-      padding: 40px 0 32px;
-      max-width: 640px;
-    }
+      document.getElementById('shareBtn').addEventListener('click', async function () {
+        if (navigator.share) {
+          try {
+            await navigator.share({ title: 'Choice — Fewer decisions', text: 'Four quick UK tools for texts, streaming picks, and music.', url: shareUrl });
+            return;
+          } catch (_) {}
+        }
+        copyLink(this);
+      });
 
-    .kicker {
-      font-size: 0.7rem;
-      font-weight: 600;
-      letter-spacing: 0.11em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      margin-bottom: 14px;
-    }
-
-    h1 {
-      font-size: clamp(2.25rem, 6vw, 3.65rem);
-      font-weight: 700;
-      letter-spacing: -0.035em;
-      line-height: 1.07;
-      margin-bottom: 16px;
-      color: var(--text);
-    }
-
-    h1 em {
-      font-family: "Instrument Serif", Georgia, serif;
-      font-style: italic;
-      font-weight: 400;
-      font-size: 1.12em;
-      letter-spacing: -0.01em;
-    }
-
-    .hero p {
-      color: var(--text-secondary);
-      font-size: clamp(0.95rem, 2vw, 1.04rem);
-      line-height: 1.6;
-      max-width: 560px;
-    }
-
-    /* Compact Jump Straight In Strip */
-    .jump {
-      margin-bottom: 24px;
-    }
-
-    .jump-label {
-      font-size: 0.69rem;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      margin-bottom: 11px;
-    }
-
-    .jump-row {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 10px;
-    }
-
-    @media (max-width: 820px) {
-      .jump-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-
-    @media (max-width: 480px) {
-      .jump-row { grid-template-columns: 1fr; }
-    }
-
-    .jump-pill {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      text-decoration: none;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 13px;
-      padding: 10px 13px;
-      color: var(--text);
-      transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.15s ease;
-    }
-
-    .jump-pill:hover {
-      background: var(--surface-hover);
-      border-color: var(--border-hover);
-      transform: translateY(-1px);
-    }
-
-    .jump-left {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      min-width: 0;
-    }
-
-    .jump-badge {
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      background: var(--pill-tint);
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-    }
-
-    .jump-badge::after {
-      content: "";
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--pill-dot);
-    }
-
-    .jump-text {
-      font-size: 0.81rem;
-      font-weight: 600;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .jump-arrow {
-      color: var(--text-muted);
-      font-size: 0.82rem;
-      flex-shrink: 0;
-      transition: transform 0.15s ease, color 0.15s ease;
-    }
-
-    .jump-pill:hover .jump-arrow {
-      transform: translateX(2px);
-      color: var(--text);
-    }
-
-    /* 2x2 App Cards (No "Live" badges) */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
-    }
-
-    @media (max-width: 700px) {
-      .grid { grid-template-columns: 1fr; }
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 20px;
-      transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.18s ease;
-    }
-
-    .card:hover {
-      border-color: var(--border-hover);
-      background: var(--surface-hover);
-      transform: translateY(-2px);
-    }
-
-    .card-head {
-      display: flex;
-      align-items: center;
-      gap: 13px;
-      margin-bottom: 14px;
-    }
-
-    .app-mark {
-      width: 40px;
-      height: 40px;
-      border-radius: 11px;
-      background: var(--icon-bg);
-      color: var(--icon-fg);
-      border: 1px solid var(--border);
-      display: grid;
-      place-items: center;
-      font-weight: 700;
-      font-size: 0.98rem;
-      flex-shrink: 0;
-    }
-
-    .app-name {
-      font-size: 1.2rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      line-height: 1.15;
-    }
-
-    .app-role {
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-
-    .card-desc {
-      font-size: 0.91rem;
-      color: var(--text-secondary);
-      line-height: 1.58;
-      margin-bottom: 16px;
-    }
-
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-    }
-
-    .tag {
-      font-size: 0.74rem;
-      font-weight: 500;
-      color: var(--text-secondary);
-      background: var(--tag-bg);
-      border: 1px solid var(--border);
-      padding: 4px 10px;
-      border-radius: 8px;
-    }
-
-    .card-foot {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding-top: 16px;
-      border-top: 1px solid var(--border);
-    }
-
-    .detail {
-      font-size: 0.82rem;
-      color: var(--text-muted);
-    }
-
-    .detail strong {
-      color: var(--text);
-      font-weight: 600;
-    }
-
-    .cta {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      text-decoration: none;
-      background: var(--btn-bg);
-      color: var(--btn-text);
-      padding: 9px 16px;
-      border-radius: 10px;
-      font-size: 0.83rem;
-      font-weight: 700;
-      transition: background-color 0.15s ease, transform 0.14s ease;
-    }
-
-    .cta:hover { background: var(--btn-hover); }
-    .cta:active { transform: scale(0.97); }
-
-    /* Bottom Strip */
-    .bottom-strip {
-      margin-top: 22px;
-      padding: 18px 22px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-    }
-
-    .bottom-strip h2 {
-      font-size: 0.9rem;
-      font-weight: 600;
-      margin-bottom: 3px;
-    }
-
-    .bottom-strip p {
-      font-size: 0.82rem;
-      color: var(--text-secondary);
-      max-width: 600px;
-    }
-
-    .copy-btn {
-      appearance: none;
-      border: 1px solid var(--border);
-      background: var(--surface-pill);
-      color: var(--text);
-      padding: 8px 14px;
-      border-radius: 10px;
-      font: inherit;
-      font-size: 0.8rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: border-color 0.16s ease, background-color 0.16s ease;
-    }
-
-    .copy-btn:hover {
-      border-color: var(--border-hover);
-      background: var(--surface-hover);
-    }
-
-    footer {
-      margin-top: 28px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1
+      document.getElementById('copyUrlBtn').addEventListener('click', function () {
+        copyLink(this);
+      });
+    })();
+  </script>
+</body>
+</html>
