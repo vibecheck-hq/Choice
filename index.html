@@ -88,6 +88,14 @@
     .copy-btn:hover{border-color:var(--bd-h);background:var(--surface-h)}
     footer{margin-top:28px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;font-size:.78rem;color:var(--tx3)}
   </style>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#090b0f">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Choice">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
 </head>
 <body>
   <div class="wrap">
@@ -253,5 +261,6 @@
       });
     })();
   </script>
+  <script>if ('serviceWorker' in navigator) { window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js')); }</script>
 </body>
 </html>
